@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NEXT_VERSION = "14.2.35"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# The chat route is edge-compatible (uses only fetch + Request/Response), so we
+# let the Next.js plugin route it normally. If you hit the free-tier serverless
+# timeout on long generations, consider Vercel or Cloudflare Pages (see README).
+
+# Optional: cross-origin isolation for the faster, multi-threaded ffmpeg.wasm
+# core. Uncomment to enable (single-thread core works without these headers).
+# [[headers]]
+#   for = "/*"
+#   [headers.values]
+#     Cross-Origin-Opener-Policy = "same-origin"
+#     Cross-Origin-Embedder-Policy = "require-corp"
